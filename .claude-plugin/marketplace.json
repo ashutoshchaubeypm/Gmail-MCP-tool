@@ -1,0 +1,14 @@
+{
+  "name": "gmail-mcp-tool",
+  "owner": {
+    "name": "Gmail Storage Guardian Contributors"
+  },
+  "plugins": [
+    {
+      "name": "gmail-mcp-tool",
+      "source": "./plugins/gmail-mcp-tool",
+      "description": "A local Gmail MCP for storage checks, email analysis, and automation workflows.",
+      "version": "0.1.0"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "gmail-mcp-tool",
+  "version": "0.1.0",
+  "description": "A local Gmail MCP for storage checks, email analysis, and automation workflows.",
+  "author": {
+    "name": "Gmail MCP Tool Contributors"
+  }
+}

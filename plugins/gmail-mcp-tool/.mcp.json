@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "gmail-mcp-tool": {
+      "command": "bash",
+      "args": ["../../scripts/run_mcp.sh"]
+    }
+  }
+}
