@@ -7,8 +7,8 @@
     {
       "name": "gmail-mcp-tool",
       "source": "./plugins/gmail-mcp-tool",
-      "description": "A local Gmail MCP for storage checks, email analysis, and automation workflows.",
-      "version": "0.1.0"
+      "description": "Monitor Google storage and recover Gmail space with deterministic, review-first cleanup.",
+      "version": "0.2.0"
     }
   ]
 }

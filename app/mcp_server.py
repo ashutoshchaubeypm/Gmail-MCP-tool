@@ -1,4 +1,4 @@
-"""ChatGPT/Codex-facing MCP server for Gmail Storage Guardian."""
+"""MCP server for measurable Google storage monitoring and safe Gmail cleanup."""
 
 import os
 from pathlib import Path
@@ -14,8 +14,10 @@ from app.services.quota import get_storage_quota as read_storage_quota
 mcp = FastMCP(
     "gmail-mcp-tool",
     instructions=(
-        "Check quota or scan freely. Before moving mail to Trash, present the exact candidate, "
-        "explain its safety decision, and obtain explicit user confirmation. Never claim Trash is permanent deletion."
+        "Focus on Google storage monitoring and review-first Gmail cleanup, not general inbox assistance. "
+        "Check quota or scan freely. Before moving mail to Trash, present the exact candidate, explain "
+        "its deterministic safety decision, and obtain explicit user confirmation. Never claim Trash is "
+        "permanent deletion."
     ),
 )
 
@@ -51,7 +53,7 @@ def get_storage_quota_data() -> dict:
 
 @mcp.tool()
 def scan_cleanup_candidates(limit_per_query: int = 25) -> dict:
-    """Find and deterministically score large, old Gmail cleanup candidates. This never modifies mail."""
+    """Find large, old Gmail candidates ranked by sizeEstimate and deterministic safety rules. Read-only."""
     safe_limit = max(1, min(limit_per_query, 50))
     found = discover_candidates(gmail_service(_credentials()), safe_limit)
     _reviewed.clear()

@@ -1,8 +1,27 @@
-# Gmail MCP Tool
+# Gmail Storage & Cleanup MCP
 
-A local MCP plugin for **Codex** and **Claude Code** that connects Gmail for storage checks, email analysis, and automation workflows.
+A focused local MCP plugin for **Codex** and **Claude Code** that monitors shared Google storage and helps recover Gmail space through a deterministic, review-first cleanup workflow.
 
-The first included workflow is a review-first storage guardian: it checks shared Google storage, finds large Gmail cleanup candidates, and requires confirmation before moving mail to Trash. No permanent deletion. No credentials are included in this repository.
+It checks Google storage quota, finds large Gmail cleanup candidates, explains every safety decision, and requires confirmation before moving mail to Trash. It never permanently deletes mail. No credentials are included in this repository.
+
+## Why this exists
+
+The official Gmail plugin is the better choice for general inbox work such as searching mail, summarizing threads, drafting replies, forwarding, and applying labels.
+
+This project deliberately focuses on a different problem: **preventing a Google account from running out of storage without blindly deleting important email.**
+
+| Capability | Official Gmail plugin | Gmail Storage & Cleanup MCP |
+| --- | --- | --- |
+| Search, read, summarize, reply, and forward | Yes | Not its goal |
+| Gmail labels and everyday inbox organization | Yes | Not its goal |
+| Shared Google storage quota and free-space monitoring | Not a documented core capability | Yes, through Drive `storageQuota` |
+| Rank cleanup candidates using Gmail `sizeEstimate` | Not a documented core capability | Yes |
+| Deterministic, test-covered safety scoring | No project-specific policy | Yes |
+| Protected/review/safe decision with reasons | No project-specific policy | Yes |
+| Review-before-trash enforcement inside the tool | General confirmation safeguards | Yes, candidate-bound and explicit |
+| Permanent deletion | No | No |
+
+This comparison describes the documented focus of each plugin, not every capability an upstream connector may add in the future.
 
 ## Install
 
@@ -45,7 +64,7 @@ codex plugin marketplace add "$PWD"
 codex plugin add gmail-mcp-tool@personal
 ```
 
-Start a new Codex task, then ask: **“Check my Google storage and find safe Gmail cleanup candidates.”**
+Start a new Codex task, then ask: **“Check my Google storage and find Gmail cleanup candidates for review.”**
 
 ### 3. Install in Claude Code
 
@@ -58,14 +77,14 @@ claude plugin install gmail-mcp-tool@gmail-mcp-tool
 
 Start a new Claude Code session after installation.
 
-## Included tools
+## Focused tools
 
 - `get_storage_quota` — shared Google storage usage
 - `scan_cleanup_candidates` — read-only Gmail discovery and deterministic scoring
 - `get_candidate_details` — review one result from the latest scan
 - `move_message_to_trash` — moves one confirmed, non-protected message to Trash
 
-Protected labels include `STARRED`, `IMPORTANT`, `SENT`, and `DRAFT`. Ambiguous mail stays in review. The plugin does not empty Trash or permanently delete messages.
+Protected labels include `STARRED`, `IMPORTANT`, `SENT`, and `DRAFT`. Ambiguous mail stays in review. A message must come from the latest scan before it can be moved, and protected messages cannot be actioned by the tool. The plugin does not empty Trash or permanently delete messages.
 
 ## Development
 
@@ -76,12 +95,14 @@ Protected labels include `STARRED`, `IMPORTANT`, `SENT`, and `DRAFT`. Ambiguous 
 
 Plugin source: `plugins/gmail-mcp-tool/`
 
-## Roadmap
+## Deliberate scope
 
-- Search and summarize email collections
-- Sender, label, and mailbox trend analysis
-- User-approved Gmail automation recipes
-- Scheduled storage monitoring
+- Storage forecasting and scheduled quota checks
+- More transparent cleanup policies and rule customization
+- Aggregate recovery estimates and cleanup reports
+- Optional classification for ambiguous candidates, without bypassing deterministic protections
+
+General inbox search, email summaries, reply drafting, and forwarding are intentionally left to the official Gmail plugin.
 
 ## Security
 

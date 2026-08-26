@@ -1,19 +1,24 @@
 {
   "name": "gmail-mcp-tool",
-  "version": "0.1.0",
-  "description": "A local Gmail MCP for storage checks, email analysis, and automation workflows.",
+  "version": "0.2.0+codex.20260826173548",
+  "description": "Monitor Google storage and recover Gmail space with deterministic, review-first cleanup.",
   "author": {
     "name": "Gmail MCP Tool Contributors"
   },
   "skills": "./skills/",
   "interface": {
-    "displayName": "Gmail MCP Tool",
-    "shortDescription": "Use Gmail locally through safe, focused MCP tools.",
-    "longDescription": "Connects Gmail and Google storage to Codex for storage checks, cleanup review, email analysis, and extensible automation workflows.",
+    "displayName": "Gmail Storage & Cleanup",
+    "shortDescription": "Monitor storage and review Gmail cleanup candidates.",
+    "longDescription": "A focused companion to general Gmail tools: monitors shared Google storage, ranks Gmail cleanup candidates by estimated size, applies deterministic safety rules, and enforces review before Trash.",
     "developerName": "Gmail MCP Tool Contributors",
     "category": "Productivity",
-    "capabilities": ["Google storage monitoring", "Gmail cleanup review", "Review-before-trash"],
-    "defaultPrompt": "Check my Google storage or help me analyze Gmail safely."
+    "capabilities": [
+      "Google storage quota monitoring",
+      "Size-based Gmail cleanup",
+      "Deterministic safety scoring",
+      "Review-before-trash"
+    ],
+    "defaultPrompt": "Check my Google storage and find Gmail cleanup candidates for review."
   },
   "mcpServers": "./.mcp.json"
 }
